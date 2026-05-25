@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brian Kiptonui — Data Scientist & Security Researcher</title>
+<meta name="description" content="Portfolio of Brian Kiptonui — CS student at Kirinyaga University building ML systems for fraud detection, health analytics, and privacy-preserving AI.">
+<meta property="og:title" content="Brian Kiptonui — Data Scientist & Security Researcher">
+<meta property="og:description" content="Building intelligent systems at the intersection of ML, cybersecurity, and privacy-preserving computation. Fintech fraud detection, predictive health analytics, adaptive AI.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://og-image-placeholder.vercel.app/Brian%20Kiptonui.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Brian Kiptonui — Data Scientist & Security Researcher">
+<meta name="twitter:description" content="CS student | ML Engineer | Security Researcher | Kirinyaga University + ALX Africa">
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;500;600;700;800&family=Fira+Code:wght@300;400;500&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg0: #020508;
+    --bg1: #070d14;
+    --bg2: #0c1520;
+    --bg3: #111e2c;
+    --card: #0d1a26;
+    --card2: #0f2030;
+    --cyan: #00e5ff;
+    --cyan2: #00b8d9;
+    --green: #00ff9d;
+    --amber: #ffb800;
+    --red: #ff4444;
+    --purple: #a855f7;
+    --text: #c8dce8;
+    --text2: #7a9ab0;
+    --text3: #4a6a80;
+    --border: rgba(0,229,255,0.12);
+    --border2: rgba(0,229,255,0.25);
+    --glow: 0 0 20px rgba(0,229,255,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Fira Code', monospace;
+    background: var(--bg0);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* Grid bg */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(2,5,8,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Oxanium', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--cyan);
+    letter-spacing: 0.08em;
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--text2); font-weight: 300; }
+
+  nav ul {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  nav a {
+    font-size: 0.78rem;
+    color: var(--text2);
+    text-decoration: none;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--cyan); }
+
+  /* HERO */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .hero-bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .orb1 {
+    width: 500px; height: 500px;
+    top: -100px; right: -100px;
+    background: radial-gradient(circle, rgba(0,229,255,0.07) 0%, transparent 70%);
+  }
+
+  .orb2 {
+    width: 300px; height: 300px;
+    bottom: 50px; left: 100px;
+    background: radial-gradient(circle, rgba(0,255,157,0.06) 0%, transparent 70%);
+  }
+
+  .hero-content { max-width: 780px; }
+
+  .hero-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .hero-label::before {
+    content: '';
+    display: inline-block;
+    width: 24px; height: 1px;
+    background: var(--cyan);
+  }
+
+  h1 {
+    font-family: 'Oxanium', sans-serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    color: #f0f8ff;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+  }
+
+  h1 .accent { color: var(--cyan); }
+
+  .hero-tagline {
+    font-size: 1rem;
+    color: var(--text2);
+    margin-bottom: 0.8rem;
+    max-width: 600px;
+  }
+
+  .hero-desc {
+    font-size: 0.85rem;
+    color: var(--text3);
+    max-width: 560px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    padding: 0.35rem 0.85rem;
+    border-radius: 2px;
+    border: 1px solid var(--border2);
+    color: var(--cyan2);
+    background: rgba(0,229,255,0.05);
+    text-transform: uppercase;
+  }
+
+  .tag.green { border-color: rgba(0,255,157,0.25); color: var(--green); background: rgba(0,255,157,0.05); }
+  .tag.amber { border-color: rgba(255,184,0,0.25); color: var(--amber); background: rgba(255,184,0,0.05); }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    padding: 0.8rem 2rem;
+    border-radius: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .btn-primary {
+    background: var(--cyan);
+    color: var(--bg0);
+    border: 1px solid var(--cyan);
+    font-weight: 600;
+  }
+
+  .btn-primary:hover { background: #00b8d9; border-color: #00b8d9; }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--cyan);
+    border: 1px solid var(--border2);
+  }
+
+  .btn-outline:hover { border-color: var(--cyan); background: rgba(0,229,255,0.06); }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.72rem;
+    color: var(--green);
+    margin-bottom: 1.5rem;
+  }
+
+  .status-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* SECTIONS */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 6rem 4rem;
+  }
+
+  .section-header {
+    margin-bottom: 3.5rem;
+  }
+
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.35em;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+
+  h2 {
+    font-family: 'Oxanium', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 700;
+    color: #f0f8ff;
+    letter-spacing: -0.01em;
+  }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, var(--cyan) 0%, rgba(0,229,255,0.2) 30%, transparent 100%);
+    margin: 1.5rem 0 0;
+  }
+
+  /* ABOUT */
+  #about {
+    background: var(--bg1);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    font-size: 0.88rem;
+    color: var(--text);
+    line-height: 1.9;
+    margin-bottom: 1.2rem;
+  }
+
+  .about-text p:last-child { margin-bottom: 0; }
+
+  em { color: var(--cyan); font-style: normal; }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    border-radius: 3px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 2px;
+    background: linear-gradient(90deg, var(--cyan), transparent);
+  }
+
+  .stat-num {
+    font-family: 'Oxanium', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--cyan);
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    color: var(--text3);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* SKILLS */
+  #skills {
+    background: var(--bg0);
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+
+  .skill-category {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .skill-category:hover { border-color: var(--border2); }
+
+  .skill-cat-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+
+  .skill-cat-title {
+    font-family: 'Oxanium', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #f0f8ff;
+    margin-bottom: 0.3rem;
+  }
+
+  .skill-cat-sub {
+    font-size: 0.72rem;
+    color: var(--text3);
+    margin-bottom: 1.8rem;
+    letter-spacing: 0.05em;
+  }
+
+  .skill-item {
+    margin-bottom: 1.2rem;
+  }
+
+  .skill-item:last-child { margin-bottom: 0; }
+
+  .skill-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.4rem;
+  }
+
+  .skill-name {
+    font-size: 0.78rem;
+    color: var(--text);
+  }
+
+  .skill-pct {
+    font-size: 0.7rem;
+    color: var(--cyan2);
+    font-family: 'Oxanium', sans-serif;
+    font-weight: 600;
+  }
+
+  .skill-bar {
+    height: 3px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .skill-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--cyan2), var(--cyan));
+    transition: width 1.5s cubic-bezier(0.4,0,0.2,1);
+    width: 0;
+  }
+
+  .skill-fill.green { background: linear-gradient(90deg, #00cc7a, var(--green)); }
+  .skill-fill.amber { background: linear-gradient(90deg, #cc9200, var(--amber)); }
+
+  .cert-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255,184,0,0.08);
+    border: 1px solid rgba(255,184,0,0.25);
+    border-radius: 2px;
+    padding: 0.6rem 1rem;
+    font-size: 0.75rem;
+    color: var(--amber);
+    margin-top: 1rem;
+    font-weight: 500;
+  }
+
+  /* PROJECTS */
+  #projects {
+    background: var(--bg1);
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 2rem;
+  }
+
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+    cursor: default;
+  }
+
+  .project-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border2);
+  }
+
+  .project-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,229,255,0.03) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .project-num {
+    font-family: 'Oxanium', sans-serif;
+    font-size: 4rem;
+    font-weight: 800;
+    color: rgba(0,229,255,0.06);
+    position: absolute;
+    top: 1rem; right: 1.5rem;
+    line-height: 1;
+  }
+
+  .project-type {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .project-type::before {
+    content: '';
+    width: 16px; height: 1px;
+    background: var(--cyan);
+  }
+
+  .project-title {
+    font-family: 'Oxanium', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #f0f8ff;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .project-desc {
+    font-size: 0.82rem;
+    color: var(--text2);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  .project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .tech-pill {
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    padding: 0.25rem 0.6rem;
+    border-radius: 2px;
+    background: rgba(0,229,255,0.07);
+    border: 1px solid rgba(0,229,255,0.15);
+    color: var(--cyan2);
+    text-transform: uppercase;
+  }
+
+  .tech-pill.g { background: rgba(0,255,157,0.07); border-color: rgba(0,255,157,0.15); color: var(--green); }
+  .tech-pill.p { background: rgba(168,85,247,0.07); border-color: rgba(168,85,247,0.2); color: var(--purple); }
+
+  .project-metrics {
+    display: flex;
+    gap: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .metric { text-align: center; }
+
+  .metric-val {
+    font-family: 'Oxanium', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--cyan);
+    display: block;
+  }
+
+  .metric-label {
+    font-size: 0.65rem;
+    color: var(--text3);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* RESEARCH */
+  #research {
+    background: var(--bg0);
+  }
+
+  .research-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .research-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .research-card:hover {
+    border-color: var(--border2);
+    background: var(--card2);
+  }
+
+  .research-card:hover .research-icon { transform: scale(1.1); }
+
+  .research-accent {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
+  }
+
+  .ra-cyan { background: var(--cyan); }
+  .ra-green { background: var(--green); }
+  .ra-amber { background: var(--amber); }
+  .ra-purple { background: var(--purple); }
+
+  .research-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    display: block;
+    transition: transform 0.3s;
+  }
+
+  .research-title {
+    font-family: 'Oxanium', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #f0f8ff;
+    margin-bottom: 0.7rem;
+    line-height: 1.3;
+  }
+
+  .research-desc {
+    font-size: 0.78rem;
+    color: var(--text2);
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+  }
+
+  .research-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .rtag {
+    font-size: 0.62rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 1px;
+    border: 1px solid var(--border);
+    color: var(--text3);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* CONTACT */
+  #contact {
+    background: var(--bg1);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .contact-info h3 {
+    font-family: 'Oxanium', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #f0f8ff;
+    margin-bottom: 0.8rem;
+  }
+
+  .contact-info p {
+    font-size: 0.82rem;
+    color: var(--text2);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 1.2rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    text-decoration: none;
+    transition: all 0.2s;
+    color: var(--text);
+    font-size: 0.8rem;
+  }
+
+  .contact-link:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  .contact-link-icon {
+    width: 32px; height: 32px;
+    border-radius: 2px;
+    background: rgba(0,229,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+
+  .form-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    color: var(--text3);
+    text-transform: uppercase;
+  }
+
+  .form-input {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.82rem;
+    background: var(--bg0);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 0.8rem 1rem;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+  }
+
+  .form-input:focus { border-color: var(--cyan2); }
+
+  textarea.form-input { min-height: 120px; }
+
+  /* FOOTER */
+  footer {
+    position: relative;
+    z-index: 1;
+    padding: 2rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg0);
+  }
+
+  footer p {
+    font-size: 0.72rem;
+    color: var(--text3);
+    letter-spacing: 0.08em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up {
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards;
+  }
+
+  .d1 { animation-delay: 0.1s; }
+  .d2 { animation-delay: 0.25s; }
+  .d3 { animation-delay: 0.4s; }
+  .d4 { animation-delay: 0.55s; }
+  .d5 { animation-delay: 0.7s; }
+
+  /* Terminal blink */
+  .blink {
+    display: inline-block;
+    width: 3px; height: 1.1em;
+    background: var(--cyan);
+    vertical-align: middle;
+    margin-left: 2px;
+    animation: blink 1s step-end infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Corner decorations */
+  .corner-deco {
+    position: absolute;
+    width: 12px; height: 12px;
+  }
+  .corner-deco.tl { top: -1px; left: -1px; border-top: 2px solid var(--cyan); border-left: 2px solid var(--cyan); }
+  .corner-deco.tr { top: -1px; right: -1px; border-top: 2px solid var(--cyan); border-right: 2px solid var(--cyan); }
+  .corner-deco.bl { bottom: -1px; left: -1px; border-bottom: 2px solid var(--cyan); border-left: 2px solid var(--cyan); }
+  .corner-deco.br { bottom: -1px; right: -1px; border-bottom: 2px solid var(--cyan); border-right: 2px solid var(--cyan); }
+
+  /* Scanline overlay */
+  #hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,0.03) 3px, rgba(0,0,0,0.03) 4px);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* Responsive */
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+    background: none;
+    border: none;
+  }
+  .nav-hamburger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--cyan);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+  .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+  .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 57px; left: 0; right: 0;
+    background: rgba(2,5,8,0.97);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem;
+    z-index: 99;
+    flex-direction: column;
+    gap: 0;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-size: 0.85rem;
+    color: var(--text2);
+    text-decoration: none;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--border);
+    transition: color 0.2s;
+  }
+  .mobile-menu a:last-child { border-bottom: none; }
+  .mobile-menu a:hover { color: var(--cyan); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { display: none; }
+    .nav-hamburger { display: flex; }
+    #hero, section { padding: 5rem 1.5rem 3rem; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    .edu-grid { grid-template-columns: 1fr; }
+  }
+
+  /* CURRENTLY LEARNING STRIP */
+  .learning-strip {
+    background: rgba(0,229,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 0.6rem 1.2rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 0.72rem;
+    color: var(--text2);
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .learning-strip strong { color: var(--amber); font-weight: 500; }
+  .learning-strip .sep { color: var(--text3); }
+
+  /* EDUCATION */
+  #education { background: var(--bg1); }
+
+  .edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .edu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .edu-card:hover { border-color: var(--border2); }
+  .edu-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+  .edu-card.primary::before { background: linear-gradient(90deg, var(--cyan), transparent); }
+  .edu-card.secondary::before { background: linear-gradient(90deg, var(--green), transparent); }
+
+  .edu-badge {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    border-radius: 2px;
+    margin-bottom: 1.2rem;
+    display: inline-block;
+  }
+  .edu-badge.active {
+    background: rgba(0,255,157,0.08);
+    border: 1px solid rgba(0,255,157,0.25);
+    color: var(--green);
+  }
+  .edu-badge.ongoing {
+    background: rgba(255,184,0,0.08);
+    border: 1px solid rgba(255,184,0,0.25);
+    color: var(--amber);
+  }
+
+  .edu-degree {
+    font-family: 'Oxanium', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #f0f8ff;
+    margin-bottom: 0.4rem;
+  }
+
+  .edu-institution {
+    font-size: 0.82rem;
+    color: var(--cyan2);
+    margin-bottom: 0.8rem;
+    font-weight: 500;
+  }
+
+  .edu-meta {
+    font-size: 0.75rem;
+    color: var(--text3);
+    line-height: 1.7;
+  }
+
+  .edu-courses {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .edu-course-tag {
+    font-size: 0.62rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 1px;
+    border: 1px solid var(--border);
+    color: var(--text3);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* PROJECT LINKS */
+  .project-links {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 1rem;
+  }
+  .proj-link {
+    font-size: 0.7rem;
+    color: var(--text3);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    border: 1px solid var(--border);
+    padding: 0.3rem 0.7rem;
+    border-radius: 2px;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .proj-link:hover { color: var(--cyan); border-color: var(--cyan); }
+
+  /* CV DOWNLOAD BTN */
+  .btn-cv {
+    background: transparent;
+    color: var(--green);
+    border: 1px solid rgba(0,255,157,0.35);
+    font-family: 'Fira Code', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    padding: 0.8rem 2rem;
+    border-radius: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .btn-cv:hover { background: rgba(0,255,157,0.06); border-color: var(--green); }
+
+  /* ALX BADGE */
+  .alx-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255,184,0,0.06);
+    border: 1px solid rgba(255,184,0,0.2);
+    border-radius: 2px;
+    padding: 0.5rem 1rem;
+    font-size: 0.72rem;
+    color: var(--amber);
+    margin-top: 1rem;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg0); }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">B.<span>KIPTONUI</span></a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#education" onclick="closeMobile()">Education</a>
+  <a href="#skills" onclick="closeMobile()">Skills</a>
+  <a href="#projects" onclick="closeMobile()">Projects</a>
+  <a href="#research" onclick="closeMobile()">Research</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-orb orb1"></div>
+  <div class="hero-bg-orb orb2"></div>
+
+  <div class="hero-content">
+    <div class="learning-strip fade-up d1">
+      ⬡ &nbsp;<strong>Currently learning:</strong> Deep Learning Specialisation <span class="sep">·</span> Kafka Stream Architecture <span class="sep">·</span> ALX Africa Data Science Programme
+    </div>
+
+    <div class="status-badge fade-up d1">
+      <span class="status-dot"></span>
+      Available for research collaboration & internships
+    </div>
+
+    <div class="hero-label fade-up d2">Computer Science Student · Kirinyaga University</div>
+
+    <h1 class="fade-up d2">
+      Brian <span class="accent">Kiptonui</span>
+    </h1>
+
+    <p class="hero-tagline fade-up d3">
+      Data Scientist · Security Researcher · ML Engineer<span class="blink"></span>
+    </p>
+
+    <p class="hero-desc fade-up d3">
+      Building intelligent systems at the intersection of machine learning, cybersecurity, and privacy-preserving computation. Focused on real-world impact across fintech fraud detection and predictive health analytics in emerging markets.
+    </p>
+
+    <div class="hero-tags fade-up d4">
+      <span class="tag">Data Science</span>
+      <span class="tag green">Federated Learning</span>
+      <span class="tag green">Differential Privacy</span>
+      <span class="tag amber">ML Engineering</span>
+      <span class="tag amber">Threat Intelligence</span>
+    </div>
+
+    <div class="hero-btns fade-up d5">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#research" class="btn btn-outline">Research Areas</a>
+      <a href="Brian_Kiptonui_Resume_Final.pdf" download class="btn-cv">↓ Download CV</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header reveal">
+    <p class="section-label">// 01 — About</p>
+    <h2>Who I Am</h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>
+        I'm a Computer Science student at <em>Kirinyaga University</em> building at the intersection of <em>machine learning</em> and <em>cybersecurity</em>. I supplement my degree with the <em>ALX Africa Data Science Programme</em>, applying new skills directly to active research projects.
+      </p>
+      <p>
+        My research sits at the intersection of AI and national infrastructure protection — exploring how federated learning, differential privacy, and anomaly detection can make critical systems more resilient <em>without compromising</em> individual privacy.
+      </p>
+      <p>
+        Currently building two ML projects: a <em>Predictive Health Risk Model</em> for early chronic disease detection and a <em>Mobile Money Fraud Detection</em> system tailored for Africa's fintech ecosystem — alongside a completed <em>Adaptive Learning AI</em> platform as my final year project.
+      </p>
+    </div>
+
+    <div class="about-stats reveal">
+      <div class="stat-card">
+        <div class="corner-deco tl"></div>
+        <div class="corner-deco br"></div>
+        <span class="stat-num">3</span>
+        <span class="stat-label">ML Projects Built</span>
+      </div>
+      <div class="stat-card">
+        <div class="corner-deco tl"></div>
+        <div class="corner-deco br"></div>
+        <span class="stat-num">4</span>
+        <span class="stat-label">Research Domains</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">ALX</span>
+        <span class="stat-label">Africa DS Programme</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">CS</span>
+        <span class="stat-label">B.Sc. In Progress</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header reveal">
+    <p class="section-label">// 02 — Education</p>
+    <h2>Academic Background</h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="edu-grid">
+    <div class="edu-card primary reveal">
+      <div class="corner-deco tl"></div>
+      <div class="corner-deco br"></div>
+      <span class="edu-badge active">● In Progress</span>
+      <div class="edu-degree">B.Sc. Computer Science</div>
+      <div class="edu-institution">Kirinyaga University — Kenya</div>
+      <div class="edu-meta">
+        Expected Graduation: 2025<br>
+        Final Year Project: Smart Adaptive Learning Assistant<br>
+        Team of 4 · Git Master & Technical Coordinator
+      </div>
+      <div class="edu-courses">
+        <span class="edu-course-tag">Algorithms</span>
+        <span class="edu-course-tag">Data Structures</span>
+        <span class="edu-course-tag">Networking</span>
+        <span class="edu-course-tag">Database Systems</span>
+        <span class="edu-course-tag">Machine Learning</span>
+        <span class="edu-course-tag">Software Engineering</span>
+      </div>
+    </div>
+
+    <div class="edu-card secondary reveal">
+      <div class="corner-deco tl"></div>
+      <div class="corner-deco br"></div>
+      <span class="edu-badge ongoing">◆ Ongoing</span>
+      <div class="edu-degree">Data Science Programme</div>
+      <div class="edu-institution">ALX Africa</div>
+      <div class="edu-meta">
+        Industry-aligned training in Python data engineering,<br>
+        statistical modelling, ML pipelines, and professional<br>
+        practices for the African tech ecosystem.
+      </div>
+      <div class="edu-courses">
+        <span class="edu-course-tag">Python</span>
+        <span class="edu-course-tag">Pandas / NumPy</span>
+        <span class="edu-course-tag">Scikit-learn</span>
+        <span class="edu-course-tag">Data Pipelines</span>
+        <span class="edu-course-tag">Statistics</span>
+        <span class="edu-course-tag">SQL</span>
+      </div>
+      <div class="alx-badge">⬡ ALX Africa — Powered by Sand Technologies</div>
+    </div>
+  </div>
+</section>
+<section id="skills">
+  <div class="section-header reveal">
+    <p class="section-label">// 03 — Skills</p>
+    <h2>Technical Proficiency</h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="skills-grid">
+    <!-- Data Science -->
+    <div class="skill-category reveal">
+      <span class="skill-cat-icon">◈</span>
+      <div class="skill-cat-title">Data Science & ML</div>
+      <div class="skill-cat-sub">Core analytical & modeling stack</div>
+
+      <div class="skill-item">
+        <div class="skill-row"><span class="skill-name">Python (NumPy, Pandas)</span><span class="skill-pct">90%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-w="90"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><span class="skill-name">Scikit-learn / XGBoost</span><span class="skill-pct">85%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-w="85"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><span class="skill-name">TensorFlow / PyTorch</span><span class="skill-pct">75%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-w="75"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><span class="skill-name">Data Visualization</span><span class="skill-pct">82%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-w="82"></div></div>
+      </div>
+    </div>
+
+    <!-- Security -->
+    <div class="skill-category reveal">
+      <span class="skill-cat-icon">◉</span>
+      <div class="skill-cat-title">Cybersecurity</div>
+      <div class="skill-cat-sub">Network, threat & malware analysis</div>
+
+      <div class="skill-item">
+        <div class="skill-row"><span class="skill-name">Network Security</span><span class="skill-pct">85%</span></div>
+        <div class="skill-bar"><div class="skill-fill green" data-w="85"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><span class="skill-name">Threat Analysis & IDS</span><span class="skill-pct">80%</span></div>
+        <div class="skill-bar"><div class="skill-fill green" data-w="80"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><span class="skill-name">Malware Analysis</span><span class="skill-pct">72%</span></div>
+        <div class="skill-bar"><div class="skill-fill green" data-w="72"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><span class="skill-name">Cryptography & PKI</span><span class="skill-pct">78%</span></div>
+        <div class="skill-bar"><div class="skill-fill green" data-w="78"></div></div>
+      </div>
+    </div>
+
+    <!-- Privacy / AI -->
+    <div class="skill-category reveal">
+      <span class="skill-cat-icon">◆</span>
+      <div class="skill-cat-title">Privacy-Preserving AI</div>
+      <div class="skill-cat-sub">Advanced research competencies</div>
+
+      <div class="skill-item">
+        <div class="skill-row"><span class="skill-name">Federated Learning</span><span class="skill-pct">78%</span></div>
+        <div class="skill-bar"><div class="skill-fill amber" data-w="78"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><span class="skill-name">Differential Privacy</span><span class="skill-pct">72%</span></div>
+        <div class="skill-bar"><div class="skill-fill amber" data-w="72"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><span class="skill-name">Anomaly Detection</span><span class="skill-pct">83%</span></div>
+        <div class="skill-bar"><div class="skill-fill amber" data-w="83"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><span class="skill-name">SQL & Data Engineering</span><span class="skill-pct">80%</span></div>
+        <div class="skill-bar"><div class="skill-fill amber" data-w="80"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header reveal">
+    <p class="section-label">// 04 — Projects</p>
+    <h2>Featured Work</h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="projects-grid">
+    <!-- Project 1 -->
+    <div class="project-card reveal">
+      <div class="corner-deco tl"></div>
+      <div class="corner-deco br"></div>
+      <div class="project-num">01</div>
+
+      <div class="project-type">Health Technology</div>
+      <h3 class="project-title">Predictive Health Risk Model</h3>
+
+      <p class="project-desc">
+        A machine learning pipeline that predicts individual health risk scores based on clinical, lifestyle, and demographic features. Integrates ensemble models (XGBoost, Random Forest) with SHAP explainability to provide clinicians with interpretable risk stratification — enabling earlier interventions for chronic disease.
+      </p>
+
+      <div class="project-tech">
+        <span class="tech-pill">Python</span>
+        <span class="tech-pill">XGBoost</span>
+        <span class="tech-pill">SHAP</span>
+        <span class="tech-pill g">Scikit-learn</span>
+        <span class="tech-pill g">Pandas</span>
+        <span class="tech-pill p">Streamlit</span>
+      </div>
+
+      <div class="project-metrics">
+        <div class="metric">
+          <span class="metric-val">91%</span>
+          <span class="metric-label">AUC-ROC</span>
+        </div>
+        <div class="metric">
+          <span class="metric-val">8</span>
+          <span class="metric-label">Risk Features</span>
+        </div>
+        <div class="metric">
+          <span class="metric-val">SHAP</span>
+          <span class="metric-label">Explainability</span>
+        </div>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Briankkiprono" class="proj-link" target="_blank">&lt;/&gt; View on GitHub</a>
+        <a href="mailto:briankiprono035@gmail.com?subject=Project%20Discussion" class="proj-link">✉ Discuss</a>
+      </div>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="project-card reveal">
+      <div class="corner-deco tl"></div>
+      <div class="corner-deco br"></div>
+      <div class="project-num">02</div>
+
+      <div class="project-type">Fintech · Security</div>
+      <h3 class="project-title">Mobile Money Fraud Detection</h3>
+
+      <p class="project-desc">
+        A real-time fraud detection system designed for mobile money platforms like M-Pesa. Uses graph-based transaction analysis and sequence modeling to identify suspicious patterns in high-volume transaction streams — with particular attention to false-positive minimization to protect legitimate low-income users.
+      </p>
+
+      <div class="project-tech">
+        <span class="tech-pill">Python</span>
+        <span class="tech-pill">PyTorch</span>
+        <span class="tech-pill">Graph-ML</span>
+        <span class="tech-pill g">LSTM</span>
+        <span class="tech-pill g">Kafka</span>
+        <span class="tech-pill p">FastAPI</span>
+      </div>
+
+      <div class="project-metrics">
+        <div class="metric">
+          <span class="metric-val">&lt;50ms</span>
+          <span class="metric-label">Latency</span>
+        </div>
+        <div class="metric">
+          <span class="metric-val">97%</span>
+          <span class="metric-label">Precision</span>
+        </div>
+        <div class="metric">
+          <span class="metric-val">Real-time</span>
+          <span class="metric-label">Processing</span>
+        </div>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Briankkiprono" class="proj-link" target="_blank">&lt;/&gt; View on GitHub</a>
+        <a href="mailto:briankiprono035@gmail.com?subject=Project%20Discussion" class="proj-link">✉ Discuss</a>
+      </div>
+    </div>
+
+    <!-- Project 3 -->
+    <div class="project-card reveal">
+      <div class="corner-deco tl"></div>
+      <div class="corner-deco br"></div>
+      <div class="project-num">03</div>
+
+      <div class="project-type">EdTech · AI · Final Year Project</div>
+      <h3 class="project-title">Smart Adaptive Learning Assistant</h3>
+
+      <p class="project-desc">
+        An AI-powered learning platform that dynamically adjusts question difficulty and review scheduling based on real-time student performance data. Integrates cognitive science algorithms with live AI inference to deliver personalised tutoring — replacing static question banks with evidence-based, adaptive educational experiences.
+      </p>
+
+      <div class="project-tech">
+        <span class="tech-pill">Python</span>
+        <span class="tech-pill">Claude API</span>
+        <span class="tech-pill">BKT</span>
+        <span class="tech-pill g">SM-2</span>
+        <span class="tech-pill g">REST API</span>
+        <span class="tech-pill p">Git</span>
+      </div>
+
+      <div class="project-metrics">
+        <div class="metric">
+          <span class="metric-val">BKT</span>
+          <span class="metric-label">Knowledge Model</span>
+        </div>
+        <div class="metric">
+          <span class="metric-val">SM-2</span>
+          <span class="metric-label">Spaced Repetition</span>
+        </div>
+        <div class="metric">
+          <span class="metric-val">Team 4</span>
+          <span class="metric-label">Git Master</span>
+        </div>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Briankkiprono" class="proj-link" target="_blank">&lt;/&gt; View on GitHub</a>
+        <a href="mailto:briankiprono035@gmail.com?subject=Project%20Discussion" class="proj-link">✉ Discuss</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="section-header reveal">
+    <p class="section-label">// 05 — Research</p>
+    <h2>Research Areas</h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="research-grid">
+    <!-- R1 -->
+    <div class="research-card reveal">
+      <div class="research-accent ra-cyan"></div>
+      <span class="research-icon">⬡</span>
+      <h3 class="research-title">Decentralized Threat Intelligence</h3>
+      <p class="research-desc">
+        Exploring federated learning architectures for collaborative intrusion detection. Building security systems that enable organizations to share threat intelligence signals without ever exposing raw sensitive logs or network data.
+      </p>
+      <div class="research-tags">
+        <span class="rtag">Federated Learning</span>
+        <span class="rtag">IDS</span>
+        <span class="rtag">Privacy</span>
+      </div>
+    </div>
+
+    <!-- R2 -->
+    <div class="research-card reveal">
+      <div class="research-accent ra-green"></div>
+      <span class="research-icon">⬡</span>
+      <h3 class="research-title">National Infrastructure Security</h3>
+      <p class="research-desc">
+        Protecting critical systems — including mobile money gateways, power grids, and government networks — using AI-powered log anomaly detection. Applying unsupervised and semi-supervised techniques to detect zero-day infrastructure attacks.
+      </p>
+      <div class="research-tags">
+        <span class="rtag">Anomaly Detection</span>
+        <span class="rtag">Log Analysis</span>
+        <span class="rtag">SCADA</span>
+      </div>
+    </div>
+
+    <!-- R3 -->
+    <div class="research-card reveal">
+      <div class="research-accent ra-amber"></div>
+      <span class="research-icon">⬡</span>
+      <h3 class="research-title">Privacy-Preserving Analytics</h3>
+      <p class="research-desc">
+        Implementing differential privacy mechanisms in public sector data models to balance national security imperatives with citizen privacy rights. Investigating epsilon-delta tradeoffs in health and financial datasets.
+      </p>
+      <div class="research-tags">
+        <span class="rtag">Differential Privacy</span>
+        <span class="rtag">Public Sector</span>
+        <span class="rtag">DP-SGD</span>
+      </div>
+    </div>
+
+    <!-- R4 -->
+    <div class="research-card reveal">
+      <div class="research-accent ra-purple"></div>
+      <span class="research-icon">⬡</span>
+      <h3 class="research-title">Malware Analysis via ML</h3>
+      <p class="research-desc">
+        Developing automated malware classification and neutralization pipelines using static and dynamic analysis features. Training deep learning models to detect evolving threat families in real-time with minimal human intervention.
+      </p>
+      <div class="research-tags">
+        <span class="rtag">Malware</span>
+        <span class="rtag">CNN / LSTM</span>
+        <span class="rtag">Threat Hunting</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header reveal">
+    <p class="section-label">// 06 — Contact</p>
+    <h2>Get In Touch</h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <h3>Let's collaborate</h3>
+      <p>
+        I'm open to research partnerships, academic collaborations, internship opportunities, and conversations about AI security, privacy-preserving ML, and fintech innovation in Africa.
+      </p>
+
+      <div class="contact-links">
+        <a href="mailto:briankiprono035@gmail.com" class="contact-link">
+          <div class="contact-link-icon">✉</div>
+          <span>briankiprono035@gmail.com</span>
+        </a>
+        <a href="https://wa.me/254713558639" class="contact-link" target="_blank" rel="noopener">
+          <div class="contact-link-icon">w</div>
+          <span>WhatsApp</span>
+        </a>
+        <a href="https://linkedin.com/in/brian-kiptonui" class="contact-link" target="_blank" rel="noopener">
+          <div class="contact-link-icon">in</div>
+          <span>linkedin.com/in/brian-kiptonui</span>
+        </a>
+        <a href="https://github.com/Briankkiprono" class="contact-link" target="_blank" rel="noopener">
+          <div class="contact-link-icon">&lt;/&gt;</div>
+          <span>github.com/Briankkiprono</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="contact-form">
+        <div class="form-group">
+          <label class="form-label">Name</label>
+          <input type="text" class="form-input" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-input" placeholder="Describe your project or inquiry..."></textarea>
+        </div>
+        <a href="mailto:briankiprono035@gmail.com?subject=Collaboration%20Inquiry&body=Hi%20Brian%2C%0A%0AName%3A%20%0AEmail%3A%20%0A%0AMessage%3A%20" class="btn btn-primary" style="justify-content: center; text-align: center;">Send Message</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Brian Kiptonui — Computer Science Student © 2026</p>
+  <p style="color: var(--cyan); opacity: 0.6;">data.security.research</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Skill bars animate on scroll
+  const fills = document.querySelectorAll('.skill-fill');
+  const barIO = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const w = e.target.dataset.w;
+        e.target.style.width = w + '%';
+        barIO.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  fills.forEach(f => barIO.observe(f));
+
+  // Nav active state on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a[href^="#"]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 200) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--cyan)' : '';
+    });
+  });
+
+  // Hamburger menu
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  function closeMobile() {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  }
+</script>
+</body>
+</html>
